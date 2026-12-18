@@ -40,3 +40,13 @@ Desktop.ini
 # Local deployment settings
 .vercel/
 .netlify/
+.claude/*.local.md
+.worktrees/
+
+# Astro and browser checks
+.astro/
+test-results/
+playwright-report/
+
+# Local CV inputs and generated documents
+/private/

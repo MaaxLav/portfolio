@@ -1,0 +1,6 @@
+:root {
+  --font-body: system-ui, sans-serif;
+  --surface: #fafaf8;
+  --ink: #19242f;
+  --gutter: clamp(1rem, 5vw, 4rem);
+}
