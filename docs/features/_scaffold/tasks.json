@@ -1,0 +1,87 @@
+{
+  "slug": "_scaffold",
+  "tasks": [
+    {
+      "id": "S1",
+      "title": "Create the static Astro entry point and baseline layout",
+      "layer": "scaffold",
+      "deps": [],
+      "acs": [],
+      "dod": "Install with npm, lock compatible versions, configure strict TypeScript, ESLint and shared CSS tokens. npm run check, npm run lint and npm run build pass. npm run preview serves the empty page with HTTP 200.",
+      "files_hint": [
+        "package.json",
+        "package-lock.json",
+        "astro.config.mjs",
+        "tsconfig.json",
+        "eslint.config.js",
+        "src/pages/index.astro",
+        "src/components/",
+        "src/styles/tokens.css"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Wire Vitest and Playwright smoke checks",
+      "layer": "scaffold",
+      "deps": [
+        "S1"
+      ],
+      "acs": [],
+      "dod": "npm test runs the baseline suite without feature tests. npm run test:e2e starts the built preview and verifies the root page loads in Chromium.",
+      "files_hint": [
+        "vitest.config.ts",
+        "playwright.config.ts",
+        "tests/unit/",
+        "tests/e2e/",
+        "package.json"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Set up validated public JSON and isolated local PDF tooling",
+      "layer": "scaffold",
+      "deps": [
+        "S2"
+      ],
+      "acs": [],
+      "dod": "Build and boot with empty public data and no private input. Vitest rejects invalid fields and duplicate or missing IDs. No database migration applies. Run npm run portfolio in a disposable workspace with synthetic private data. Verify the shared fact in both outputs, the private marker only in the PDF, and no CV file in dist. Ignore private/ in Git.",
+      "files_hint": [
+        "content/public/",
+        "src/content-data/",
+        "tools/cv/",
+        "tests/fixtures/",
+        "tests/unit/",
+        "tests/e2e/",
+        ".gitignore",
+        "package.json",
+        "src/pages/index.astro"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Run the skeleton checks in GitHub Actions",
+      "layer": "scaffold",
+      "deps": [
+        "S3"
+      ],
+      "acs": [],
+      "dod": "Validate workflow syntax. A clean install with Chromium runs npm run lint, npm run check, npm test, npm run build and npm run test:e2e including boot and isolated PDF smoke checks. Use synthetic data only and publish no private artifacts.",
+      "files_hint": [
+        ".github/workflows/ci.yml"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "Document the foundation and local smoke checks",
+      "layer": "scaffold",
+      "deps": [
+        "S4"
+      ],
+      "acs": [],
+      "dod": "CLAUDE.md matches the map and ADRs. Follow its clean build, preview, baseline test and synthetic PDF steps successfully. Document public-only delivery, local backups and why no migration command applies.",
+      "files_hint": [
+        "CLAUDE.md"
+      ]
+    }
+  ]
+}
