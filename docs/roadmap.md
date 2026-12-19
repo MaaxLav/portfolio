@@ -16,11 +16,11 @@ Recruiters can assess the owner’s frontend experience, ask about a role or req
 | # | Step | Source | Size | Status |
 |---|---|---|:---:|---|
 | 1 | Scaffold the project — build and preview the site, run tests and generate an isolated sample PDF. | [architecture-map.md § Stack](architecture-map.md#stack) | M | idea |
-| 2 | Introduction and contact — lead with frontend, mention full-stack and teaching, and offer email and LinkedIn for jobs and CV requests. | [idea-brief.md § 7. Recommendation](idea-brief.md#7-recommendation) | S | idea |
-| 3 | Commercial experience — show professional work, including the JS Lecturer role. | [idea-brief.md § 7. Recommendation](idea-brief.md#7-recommendation) | S | idea |
-| 4 | Personal projects — let recruiters explore selected work through approved demos and source links. | [idea-brief.md § 2. Problem](idea-brief.md#2-problem) | S | idea |
-| 5 | Skills, education and certificates — show relevant skills and qualifications together. | [idea-brief.md § 2. Problem](idea-brief.md#2-problem) and [idea-brief.md § 6. Risks](idea-brief.md#6-risks) | S | idea |
-| 6 | Private CV generation from shared content — produce one frontend-focused PDF locally for personal delivery and verify a shared edit updates both outputs. | [idea-brief.md § 7. Recommendation](idea-brief.md#7-recommendation) | S | idea |
+| 2 | Introduction and contact — lead with frontend, mention full-stack and teaching, and offer email and LinkedIn for jobs and CV requests. | [idea-brief.md § 7. Recommendation](idea-brief.md#7-recommendation) · [portfolio spec](features/portfolio/spec.md) | S | spec'd |
+| 3 | Commercial experience — show professional work, including the JS Lecturer role. | [idea-brief.md § 7. Recommendation](idea-brief.md#7-recommendation) · [portfolio spec](features/portfolio/spec.md) | S | spec'd |
+| 4 | Personal projects — let recruiters explore selected work through approved demos and source links. | [idea-brief.md § 2. Problem](idea-brief.md#2-problem) · [portfolio spec](features/portfolio/spec.md) | S | spec'd |
+| 5 | Skills, education and certificates — show relevant skills and qualifications together. | [idea-brief.md § 2. Problem](idea-brief.md#2-problem) and [idea-brief.md § 6. Risks](idea-brief.md#6-risks) · [portfolio spec](features/portfolio/spec.md) | S | spec'd |
+| 6 | Private CV generation from shared content — produce one frontend-focused PDF locally for personal delivery and verify a shared edit updates both outputs. | [idea-brief.md § 7. Recommendation](idea-brief.md#7-recommendation) · [portfolio spec](features/portfolio/spec.md) | S | spec'd |
 | 7 | Publish the public portfolio — verify contact links and release only approved public files, excluding the CV and private data. | [architecture-map.md § Constraints & known tech-debt](architecture-map.md#constraints--known-tech-debt) | S | idea |
 
 ## Not yet specified
