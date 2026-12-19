@@ -132,8 +132,8 @@ The portfolio brief and architecture map define the constraints: the CV stays pr
 
 | Aspect | Target | Measurement |
 |---|---|---|
-| Public page load | TBD — owner-approved numeric target required | Measure mobile Largest Contentful Paint during the first 28 days after publication; set the target before design is complete. |
-| Public build completion | TBD — owner-approved numeric target required | Measure build duration per CI run; set the target before design is complete. |
+| Public page load | Mobile Largest Contentful Paint ≤ 3 seconds | Measure mobile Largest Contentful Paint during the first 28 days after publication; target: ≤ 3 seconds. |
+| Public build completion | ≤ 3 minutes per CI run | Measure build duration per CI run; target: ≤ 3 minutes. |
 | CV generation feedback | Failure is reported in every unsuccessful generation attempt; no failed attempt is shown as refreshed | Automated generation checks with synthetic content and a forced failure. |
 | Shared-fact consistency | 100% of changed shared facts appear in both successfully refreshed outputs | Automated check using a synthetic changed fact. |
 
@@ -158,7 +158,5 @@ The portfolio brief and architecture map define the constraints: the CV stays pr
 ## 8. Open questions
 
 - [ ] Which professional email, LinkedIn profile, work details, credentials, demos, repositories, and private CV additions are approved for their intended use? Default now: withhold each item until the portfolio owner separately reviews public and private use; private CV contents must be reviewed before generation. — owner: Portfolio owner, due: before publication and before first CV generation.
-- [ ] Which static host should serve the approved public portfolio? Default now: hosting choice remains open and does not change the product behavior in this spec. — owner: Portfolio owner, due: before publication configuration.
-- [ ] What numeric mobile page-load and public-build duration targets should apply? Default now: measure both and defer target values. — owner: Portfolio owner, due: before design is complete.
 - [ ] Are the proposed recruiter-study participant count and success thresholds suitable? Default now: use them only as proposed targets and confirm before evaluation. — owner: Portfolio owner, due: before the first recruiter evaluation.
 
