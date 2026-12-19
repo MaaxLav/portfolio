@@ -9,8 +9,8 @@ files_hint: ["tools/cv/content.ts","tests/unit/cv-content.test.ts"]
 owner: "Tech Lead"
 estimate: "6h"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 dod: "Vitest verifies private record validation, parent and link clearance, stable-ID joins, and omission of uncleared content."
 file: "docs/features/portfolio/tasks/t3-validate-and-select-private-cv-input.md"
 ---
@@ -27,6 +27,8 @@ file: "docs/features/portfolio/tasks/t3-validate-and-select-private-cv-input.md"
 ## Why (user story)
 
 > **As a** Portfolio owner
+> **I want** private CV content and uncleared details excluded from the public portfolio
+> **So that** I control what is publicly disclosed.
 >
 > — `spec.md §4, US-06, verbatim` · full text [spec.md](../spec.md#4-user-stories)
 
@@ -93,19 +95,23 @@ Internal — no API surface.
 ### AC-08 (US-06) — domain invariant
 
 > **Given** a project, credential, contact detail, or other professional fact has not been cleared for public sharing
+> **When** the portfolio owner prepares the public portfolio or private CV for release or distribution
+> **Then** that material is withheld from the public portfolio or private CV until the owner reviews and clears it for that use, while other cleared material may be included in the release.
 >
 > — `spec.md §5, AC-08, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ### AC-09 (US-04) — error
 
 > **Given** a shared fact is incomplete or invalid for use in the portfolio or CV
+> **When** the portfolio owner refreshes an output
+> **Then** the owner is told which fact needs correction and the affected output is not presented as current.
 >
 > — `spec.md §5, AC-09, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ## Checklist
 
-- [ ] Add a local-only reader and selector in `tools/cv/content.ts`. Use the validated public array and a per-run ID lookup to validate all private rows before selecting CV facts, additions, and links.
-- [ ] In `tests/unit/cv-content.test.ts`, cover cleared standalones and additions, private ID collisions, dangling IDs, duplicate rows, nonproject link parents, invalid URLs, and omitted clearances.
+- [x] Add a local-only reader and selector in `tools/cv/content.ts`. Use the validated public array and a per-run ID lookup to validate all private rows before selecting CV facts, additions, and links.
+- [x] In `tests/unit/cv-content.test.ts`, cover cleared standalones and additions, private ID collisions, dangling IDs, duplicate rows, nonproject link parents, invalid URLs, and omitted clearances.
 
 ## Edge cases
 
@@ -120,6 +126,6 @@ Internal — no API surface.
 
 ## Definition of Done
 
-- [ ] Vitest verifies private record validation, parent and link clearance, stable-ID joins, and omission of uncleared content.
-- [ ] The task’s inlined hard rules hold.
-- [ ] `npm run lint` and `npm run check` pass.
+- [x] Vitest verifies private record validation, parent and link clearance, stable-ID joins, and omission of uncleared content.
+- [x] The task’s inlined hard rules hold.
+- [x] `npm run lint` and `npm run check` pass.

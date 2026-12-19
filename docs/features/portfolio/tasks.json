@@ -52,7 +52,7 @@
         "tests/unit/cv-content.test.ts"
       ],
       "file": "docs/features/portfolio/tasks/t3-validate-and-select-private-cv-input.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T4",
