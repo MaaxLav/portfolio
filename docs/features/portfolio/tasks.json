@@ -182,7 +182,7 @@
         "tests/unit/pages-workflow.test.ts"
       ],
       "file": "docs/features/portfolio/tasks/t9-wire-manual-pages-publication.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T10",

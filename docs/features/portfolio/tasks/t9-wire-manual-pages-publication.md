@@ -9,8 +9,8 @@ files_hint: [".github/workflows/ci.yml","astro.config.mjs","tests/unit/pages-wor
 owner: "Tech Lead"
 estimate: "6h"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 dod: "Workflow tests verify that pushes, pull requests, non-main dispatches, and a failed verification cannot publish, and that a main dispatch uses verified dist with job-scoped Pages permissions."
 file: "docs/features/portfolio/tasks/t9-wire-manual-pages-publication.md"
 ---
@@ -27,10 +27,14 @@ file: "docs/features/portfolio/tasks/t9-wire-manual-pages-publication.md"
 ## Why (user story)
 
 > **As a** Portfolio owner
+> **I want** to update shared professional facts in one place
+> **So that** I do not need to maintain the portfolio and CV independently.
 >
 > — `spec.md §4, US-04, verbatim` · full text [spec.md](../spec.md#4-user-stories)
 
 > **As a** Portfolio owner
+> **I want** private CV content and uncleared details excluded from the public portfolio
+> **So that** I control what is publicly disclosed.
 >
 > — `spec.md §4, US-06, verbatim` · full text [spec.md](../spec.md#4-user-stories)
 
@@ -85,20 +89,24 @@ No HTTP API. The existing npm commands are the CLI entry points.
 ### AC-04b (US-04) — public refresh failure
 
 > **Given** a public portfolio refresh does not complete
+> **When** the refresh attempt ends unsuccessfully
+> **Then** the last successfully published portfolio remains available and is not represented as reflecting the failed refresh.
 >
 > — `spec.md §5, AC-04b, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ### AC-07 (US-06) — authorization
 
 > **Given** a public visitor has access to the portfolio
+> **When** the visitor browses or downloads the public site materials
+> **Then** private CV content and the CV document are absent from the published site and public CI artifacts.
 >
 > — `spec.md §5, AC-07, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ## Checklist
 
-- [ ] In `.github/workflows/ci.yml`, retain push and pull-request checks, add owner-triggered dispatch, and limit upload and deployment to the verified main dispatch. Gate the deploy job on verification and scope Pages and identity-token write permissions to that job.
-- [ ] In `astro.config.mjs`, account for the selected Pages site base so static assets and navigation resolve from the deployed path. Avoid assuming a custom domain.
-- [ ] In `tests/unit/pages-workflow.test.ts`, check trigger and dependency conditions, verified `dist/` artifact scope, permissions, and the nonpublication branches. Include the static build timing observation specified for CI.
+- [x] In `.github/workflows/ci.yml`, retain push and pull-request checks, add owner-triggered dispatch, and limit upload and deployment to the verified main dispatch. Gate the deploy job on verification and scope Pages and identity-token write permissions to that job.
+- [x] In `astro.config.mjs`, account for the selected Pages site base so static assets and navigation resolve from the deployed path. Avoid assuming a custom domain.
+- [x] In `tests/unit/pages-workflow.test.ts`, check trigger and dependency conditions, verified `dist/` artifact scope, permissions, and the nonpublication branches. Include the static build timing observation specified for CI.
 
 ## Edge cases
 
@@ -113,6 +121,6 @@ No HTTP API. The existing npm commands are the CLI entry points.
 
 ## Definition of Done
 
-- [ ] Workflow tests verify that pushes, pull requests, non-main dispatches, and a failed verification cannot publish, and that a main dispatch uses verified dist with job-scoped Pages permissions.
-- [ ] The task’s inlined hard rules hold.
-- [ ] `npm run lint` and `npm run check` pass.
+- [x] Workflow tests verify that pushes, pull requests, non-main dispatches, and a failed verification cannot publish, and that a main dispatch uses verified dist with job-scoped Pages permissions.
+- [x] The task’s inlined hard rules hold.
+- [x] `npm run lint` and `npm run check` pass.
