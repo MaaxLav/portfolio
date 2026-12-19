@@ -5,12 +5,12 @@ layer: "wiring"
 deps: ["T1","T2","T3"]
 blocks: ["T5","T7","T8"]
 acs: ["AC-04","AC-06","AC-08","AC-09"]
-files_hint: ["src/content-data/facts.ts","src/pages/index.astro","tools/cv/render.ts","tests/unit/content.test.ts","tests/fixtures/public.json","tests/fixtures/cv.json","tests/e2e/portfolio.spec.ts","tests/e2e/cv-refresh.spec.ts"]
+files_hint: ["src/content-data/facts.ts","src/pages/index.astro","tools/cv/render.ts","tests/unit/content.test.ts","tests/fixtures/public.json","tests/fixtures/cv.json","tests/e2e/portfolio.spec.ts","tests/e2e/cv-refresh.spec.ts","tests/e2e/workspace.ts"]
 owner: "Tech Lead"
 estimate: "7h"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 dod: "The static build and Playwright PDF smoke test pass with one set of typed fixtures, and the failed-refresh test passes against the typed CLI."
 file: "docs/features/portfolio/tasks/t4-switch-both-outputs-to-typed-facts.md"
 ---
@@ -27,6 +27,8 @@ file: "docs/features/portfolio/tasks/t4-switch-both-outputs-to-typed-facts.md"
 ## Why (user story)
 
 > **As a** Portfolio owner
+> **I want** to update shared professional facts in one place
+> **So that** I do not need to maintain the portfolio and CV independently.
 >
 > — `spec.md §4, US-04, verbatim` · full text [spec.md](../spec.md#4-user-stories)
 
@@ -93,32 +95,40 @@ No HTTP API. The existing npm commands are the CLI entry points.
 ### AC-04 (US-04) — cross-context
 
 > **Given** the portfolio owner changes a shared professional fact
+> **When** the owner successfully refreshes the public portfolio and successfully generates the private CV
+> **Then** each successfully refreshed output reflects the changed fact without requiring a second edit to that fact.
 >
 > — `spec.md §5, AC-04, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ### AC-06 (US-05) — error
 
 > **Given** the portfolio owner attempts to generate the CV but generation does not complete
+> **When** the attempt ends unsuccessfully
+> **Then** the owner is told the CV was not refreshed and can distinguish it from the last successfully generated document.
 >
 > — `spec.md §5, AC-06, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ### AC-08 (US-06) — domain invariant
 
 > **Given** a project, credential, contact detail, or other professional fact has not been cleared for public sharing
+> **When** the portfolio owner prepares the public portfolio or private CV for release or distribution
+> **Then** that material is withheld from the public portfolio or private CV until the owner reviews and clears it for that use, while other cleared material may be included in the release.
 >
 > — `spec.md §5, AC-08, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ### AC-09 (US-04) — error
 
 > **Given** a shared fact is incomplete or invalid for use in the portfolio or CV
+> **When** the portfolio owner refreshes an output
+> **Then** the owner is told which fact needs correction and the affected output is not presented as current.
 >
 > — `spec.md §5, AC-09, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ## Checklist
 
-- [ ] Switch `src/pages/index.astro` to public-selected facts and `tools/cv/render.ts` to the validated public reader plus the local CV selector, preserving its replacement and failure path.
-- [ ] In `src/content-data/facts.ts` and `tests/unit/content.test.ts`, retire the legacy reader and tests after both callers have moved. Keep the checked-in empty public array valid.
-- [ ] Update `tests/fixtures/public.json`, `tests/fixtures/cv.json`, and the fixture-dependent cases in `tests/e2e/portfolio.spec.ts` and `tests/e2e/cv-refresh.spec.ts` together. Keep fictional private inputs in disposable workspaces.
+- [x] Switch `src/pages/index.astro` to public-selected facts and `tools/cv/render.ts` to the validated public reader plus the local CV selector, preserving its replacement and failure path.
+- [x] In `src/content-data/facts.ts` and `tests/unit/content.test.ts`, retire the legacy reader and tests after both callers have moved. Keep the checked-in empty public array valid.
+- [x] Update `tests/fixtures/public.json`, `tests/fixtures/cv.json`, and the fixture-dependent cases in `tests/e2e/portfolio.spec.ts` and `tests/e2e/cv-refresh.spec.ts` together. Keep fictional private inputs in disposable workspaces.
 
 ## Edge cases
 
@@ -134,6 +144,6 @@ No HTTP API. The existing npm commands are the CLI entry points.
 
 ## Definition of Done
 
-- [ ] The static build and Playwright PDF smoke test pass with one set of typed fixtures, and the failed-refresh test passes against the typed CLI.
-- [ ] The task’s inlined hard rules hold.
-- [ ] `npm run lint` and `npm run check` pass.
+- [x] The static build and Playwright PDF smoke test pass with one set of typed fixtures, and the failed-refresh test passes against the typed CLI.
+- [x] The task’s inlined hard rules hold.
+- [x] `npm run lint` and `npm run check` pass.

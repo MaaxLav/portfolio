@@ -1,1 +1,92 @@
-[{ "id": "sample", "text": "SharedExample" }]
+[
+  {
+    "id": "intro",
+    "kind": "intro",
+    "text": "Frontend developer building clear, accessible web experiences.",
+    "focus": [
+      "frontend"
+    ],
+    "publicCleared": true,
+    "cvCleared": true
+  },
+  {
+    "id": "shared",
+    "kind": "experience",
+    "text": "SharedExample",
+    "focus": [
+      "frontend"
+    ],
+    "publicCleared": true,
+    "cvCleared": true
+  },
+  {
+    "id": "full-stack",
+    "kind": "experience",
+    "text": "Full-stack platform work",
+    "focus": [
+      "full-stack"
+    ],
+    "publicCleared": true,
+    "cvCleared": true
+  },
+  {
+    "id": "teaching",
+    "kind": "experience",
+    "text": "JavaScript teaching",
+    "focus": [
+      "teaching"
+    ],
+    "publicCleared": true,
+    "cvCleared": true
+  },
+  {
+    "id": "project",
+    "kind": "project",
+    "text": "Accessible dashboard",
+    "focus": [
+      "frontend"
+    ],
+    "publicCleared": true,
+    "cvCleared": true,
+    "links": [
+      {
+        "kind": "demo",
+        "url": "https://example.test/demo",
+        "publicCleared": true,
+        "cvCleared": true
+      },
+      {
+        "kind": "repository",
+        "url": "https://example.test/review-required",
+        "publicCleared": false,
+        "cvCleared": false
+      }
+    ]
+  },
+  {
+    "id": "skill",
+    "kind": "skill",
+    "text": "Accessible interfaces",
+    "publicCleared": true,
+    "cvCleared": true
+  },
+  {
+    "id": "education",
+    "kind": "education",
+    "text": "PublicOnlyEducation",
+    "publicCleared": true
+  },
+  {
+    "id": "certificate",
+    "kind": "certificate",
+    "text": "Web accessibility certificate",
+    "publicCleared": true,
+    "cvCleared": true
+  },
+  {
+    "id": "held",
+    "kind": "project",
+    "text": "UnclearedProject",
+    "cvCleared": false
+  }
+]

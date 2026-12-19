@@ -1,17 +1,17 @@
 import { mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { chromium } from '@playwright/test';
-import { readFacts } from '../../src/content-data/facts';
+import { readPublicFacts } from '../../src/content-data/facts';
+import { readCvFacts, selectCvFacts } from './content';
 
 async function generate() {
-  const facts = readFacts();
-  const extras = new Map(readFacts('private/cv.json').map(({ id, text }) => [id, text]));
-  const lines = facts.flatMap(({ id, text }) => {
-    const extra = extras.get(id);
-    extras.delete(id);
-    return extra ? [text, extra] : [text];
-  });
-  if (extras.size) throw new Error('private/cv.json: id has no matching public fact');
+  const publicFacts = readPublicFacts();
+  const entries = selectCvFacts(publicFacts, readCvFacts(publicFacts));
+  const lines = entries.flatMap(({ fact, addition }) => [
+    fact.text,
+    ...(fact.links ?? []).map(link => link.url),
+    ...(addition ? [addition.text, ...(addition.links ?? []).map(link => link.url)] : []),
+  ]);
   if (!lines.length) throw new Error('content/public/facts.json: no CV entries');
 
   const browser = await chromium.launch();

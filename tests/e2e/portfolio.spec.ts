@@ -1,23 +1,17 @@
-import { execFileSync } from 'node:child_process';
-import { cp, mkdir, readFile, readdir } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { expect, test } from '@playwright/test';
-import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
+import { expect, readPdfText, runPortfolioCommand, test } from './workspace';
 
-test('shared facts reach both outputs and private text stays in the PDF', async ({}, info) => {
-  test.setTimeout(90000);
-  const cwd = info.outputPath('workspace');
-  for (const file of ['package.json', 'astro.config.mjs', 'tsconfig.json', 'src', 'tools']) {
-    await cp(file, join(cwd, file), { recursive: true });
-  }
-  await mkdir(join(cwd, 'content/public'), { recursive: true });
-  await mkdir(join(cwd, 'private'));
-  await cp('tests/fixtures/public.json', join(cwd, 'content/public/facts.json'));
-  await cp('tests/fixtures/cv.json', join(cwd, 'private/cv.json'));
+test('typed shared facts reach both outputs and private content stays in the PDF', async ({ workspace }) => {
+  test.setTimeout(90_000);
+  const result = runPortfolioCommand(workspace, 'portfolio');
+  expect(result.status, result.stderr).toBe(0);
 
-  execFileSync(process.execPath, [process.env.npm_execpath!, 'run', 'portfolio'], { cwd });
-  const dist = join(cwd, 'dist');
-  expect(await readFile(join(dist, 'index.html'), 'utf8')).toContain('SharedExample');
+  const dist = join(workspace, 'dist');
+  const html = await readFile(join(dist, 'index.html'), 'utf8');
+  expect(html).toContain('SharedExample');
+  expect(html).toContain('PublicOnlyEducation');
+  expect(html).not.toContain('UnclearedProject');
   for (const entry of await readdir(dist, { recursive: true, withFileTypes: true })) {
     if (!entry.isFile()) continue;
     expect(entry.name).not.toMatch(/\.pdf$|^cv\.json$/i);
@@ -26,16 +20,10 @@ test('shared facts reach both outputs and private text stays in the PDF', async 
     expect(bytes.includes('%PDF-')).toBe(false);
   }
 
-  const data = new Uint8Array(await readFile(join(cwd, 'private/output/cv.pdf')));
-  const task = getDocument({ data });
-  try {
-    const pdf = await task.promise;
-    const page = await pdf.getPage(1);
-    const { items } = await page.getTextContent();
-    const text = items.map(item => 'str' in item ? item.str : '').join('');
-    expect(text).toContain('SharedExample');
-    expect(text).toContain('PrivateMarker');
-  } finally {
-    await task.destroy();
-  }
+  const text = await readPdfText(join(workspace, 'private/output/cv.pdf'));
+  expect(text).toContain('SharedExample');
+  expect(text).toContain('PrivateMarkerLinked');
+  expect(text).toContain('PrivateMarkerStandalone');
+  expect(text).not.toContain('HeldByParent');
+  expect(text).not.toContain('PublicOnlyEducation');
 });

@@ -1,1 +1,36 @@
-[{ "id": "sample", "text": "PrivateMarker" }]
+[
+  {
+    "id": "shared",
+    "kind": "addition",
+    "text": "PrivateMarkerLinked",
+    "cvCleared": true
+  },
+  {
+    "id": "standalone",
+    "kind": "experience",
+    "text": "PrivateMarkerStandalone",
+    "focus": [
+      "teaching"
+    ],
+    "cvCleared": true
+  },
+  {
+    "id": "project",
+    "kind": "addition",
+    "text": "Local dashboard notes",
+    "cvCleared": true,
+    "links": [
+      {
+        "kind": "repository",
+        "url": "https://example.test/private-source",
+        "cvCleared": true
+      }
+    ]
+  },
+  {
+    "id": "education",
+    "kind": "addition",
+    "text": "HeldByParent",
+    "cvCleared": true
+  }
+]

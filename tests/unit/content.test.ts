@@ -1,23 +1,6 @@
 import { expect, test } from 'vitest';
 import * as facts from '../../src/content-data/facts';
 
-test('the skeleton supports empty legacy content', () => {
-  expect(facts.parseFacts([])).toEqual([]);
-});
-
-const legacy = { id: 'sample', text: 'Example' };
-
-test.each([
-  [[{ text: 'Example' }], /invalid id/],
-  [[{ ...legacy, id: ' ' }], /invalid id/],
-  [[legacy, legacy], /duplicate id/],
-  [[{ ...legacy, text: '' }], /invalid text/],
-  [[{ ...legacy, secret: 'sensitive' }], /invalid secret/],
-] as const)('rejects malformed legacy records without logging values', (records, message) => {
-  expect(() => facts.parseFacts(records)).toThrow(message);
-  expect(() => facts.parseFacts(records)).not.toThrow(/sensitive|Example/);
-});
-
 const project = { id: 'sample-project', kind: 'project', text: '  Example project  ', focus: ['frontend'] };
 const demo = { kind: 'demo', url: 'https://example.test/demo' };
 
@@ -64,6 +47,8 @@ test.each([
   [[{ ...project, kind: 'intro', links: [demo] }], 'links'],
   [[{ ...project, links: [{ ...demo, hidden: 'private-value' }] }], 'links.0.hidden'],
   [[{ ...project, links: [{ ...demo, url: 'https://secret:credential@example.test' }] }], 'links.0.url'],
+  [[{ ...project, links: [{ ...demo, url: 'invalid-url' }] }], 'links.0.url'],
+  [[{ ...project, kind: 'linkedin', text: 'invalid-url' }], 'text'],
 ] as const)('reports invalid typed records without logging values', (records, field) => {
   const parse = () => facts.parsePublicFacts(records);
   expect(parse).toThrow(/^content\/public\/facts\.json:/);

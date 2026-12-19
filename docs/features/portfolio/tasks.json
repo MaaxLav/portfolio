@@ -78,10 +78,11 @@
         "tests/fixtures/public.json",
         "tests/fixtures/cv.json",
         "tests/e2e/portfolio.spec.ts",
-        "tests/e2e/cv-refresh.spec.ts"
+        "tests/e2e/cv-refresh.spec.ts",
+        "tests/e2e/workspace.ts"
       ],
       "file": "docs/features/portfolio/tasks/t4-switch-both-outputs-to-typed-facts.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T5",

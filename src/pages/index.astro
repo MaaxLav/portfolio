@@ -1,8 +1,8 @@
 ---
 import Layout from '../components/Layout.astro';
-import { readFacts } from '../content-data/facts';
+import { readPublicFacts, selectPublicFacts } from '../content-data/facts';
 
-const facts = readFacts();
+const facts = selectPublicFacts(readPublicFacts(), 'publicCleared');
 ---
 
 <Layout title="Portfolio">

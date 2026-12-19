@@ -4,15 +4,14 @@ import { z } from 'zod';
 const publicFile = 'content/public/facts.json';
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const text = z.string().trim().min(1);
-const legacyFact = z.strictObject({ id, text });
 
 const httpsUrl = z.url({ protocol: /^https$/ }).refine(value => {
-  const url = new URL(value);
-  return /^https:\/\//i.test(value) && !url.username && !url.password;
+  const url = URL.parse(value);
+  return url !== null && /^https:\/\/[^/\\\s]/i.test(value) && !/[\\\s]/.test(value) && !url.username && !url.password;
 });
 const email = z.email();
 const linkedin = httpsUrl.refine(value => {
-  const { hostname } = new URL(value);
+  const hostname = URL.parse(value)?.hostname;
   return hostname === 'linkedin.com' || hostname === 'www.linkedin.com';
 });
 
@@ -92,12 +91,4 @@ export function selectPublicFacts(facts: PublicFact[], clearance: 'publicCleared
     ...fact,
     links: fact.links?.filter(link => link[clearance] === true),
   }));
-}
-
-export function parseFacts(input: unknown, file = publicFile) {
-  return parseRecords(legacyFact, input, file);
-}
-
-export function readFacts(file = publicFile) {
-  return parseFacts(readJson(file), file);
 }

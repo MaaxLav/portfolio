@@ -34,3 +34,22 @@ export function runPortfolioCommand(cwd: string, script: 'build' | 'portfolio', 
 export function writeJson(root: string, path: string, value: unknown) {
   return writeFile(join(root, path), JSON.stringify(value), 'utf8');
 }
+
+export async function readPdfText(file: string) {
+  const { readFile } = await import('node:fs/promises');
+  const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const data = new Uint8Array(await readFile(file));
+  const task = getDocument({ data });
+  try {
+    const pdf = await task.promise;
+    const pages = [];
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+      const page = await pdf.getPage(pageNumber);
+      const { items } = await page.getTextContent();
+      pages.push(items.map(item => 'str' in item ? item.str : '').join('\n'));
+    }
+    return pages.join('\n');
+  } finally {
+    await task.destroy();
+  }
+}
