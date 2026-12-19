@@ -1,4 +1,5 @@
-import { mkdir, rename, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { chromium } from '@playwright/test';
 import { readFacts } from '../../src/content-data/facts';
 
@@ -28,9 +29,18 @@ async function generate() {
   } finally {
     await browser.close();
   }
-  await mkdir('private/output', { recursive: true });
-  await writeFile('private/output/cv.tmp', pdf);
-  await rename('private/output/cv.tmp', 'private/output/cv.pdf');
+  const output = 'private/output';
+  await mkdir(output, { recursive: true });
+  const staging = await mkdtemp(join(output, '.cv-'));
+  const temporary = join(staging, 'cv.pdf');
+  try {
+    await writeFile(temporary, pdf);
+    await rename(temporary, join(output, 'cv.pdf'));
+  } finally {
+    await rm(staging, { recursive: true, force: true }).catch(() => {
+      console.warn('Could not clean up the private CV staging directory.');
+    });
+  }
   console.log('Updated private/output/cv.pdf');
 }
 

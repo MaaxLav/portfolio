@@ -29,10 +29,11 @@
       "dod": "Playwright forces generation failure, asserts a nonzero exit and no current-success message, and verifies that the prior PDF bytes survive.",
       "files_hint": [
         "tools/cv/render.ts",
-        "tests/e2e/cv-refresh.spec.ts"
+        "tests/e2e/cv-refresh.spec.ts",
+        "tests/e2e/workspace.ts"
       ],
       "file": "docs/features/portfolio/tasks/t2-preserve-last-successful-cv.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T3",

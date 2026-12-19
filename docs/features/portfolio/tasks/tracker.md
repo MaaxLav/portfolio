@@ -6,7 +6,7 @@
 | # | Task | Layer | Owner | Estimate | Blocked by | Status | Step |
 |---|---|---|---|---|---|---|---|
 | T1 | [Validate typed public facts](./t1-validate-typed-public-facts.md) | domain | Tech Lead | 5h | — | done | COMMIT |
-| T2 | [Preserve the last successful CV on failure](./t2-preserve-last-successful-cv.md) | ports | Tech Lead | 4h | — | todo | — |
+| T2 | [Preserve the last successful CV on failure](./t2-preserve-last-successful-cv.md) | ports | Tech Lead | 4h | — | done | COMMIT |
 | T3 | [Validate and select private CV input](./t3-validate-and-select-private-cv-input.md) | app | Tech Lead | 6h | T1 | todo | — |
 | T4 | [Switch both outputs to typed facts](./t4-switch-both-outputs-to-typed-facts.md) | wiring | Tech Lead | 7h | T1, T2, T3 | todo | — |
 | T5 | [Render the frontend-led portfolio and evidence sections](./t5-render-portfolio-evidence.md) | ui | Tech Lead | 7h | T4 | todo | — |

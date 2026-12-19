@@ -5,12 +5,12 @@ layer: "ports"
 deps: []
 blocks: ["T4"]
 acs: ["AC-06"]
-files_hint: ["tools/cv/render.ts","tests/e2e/cv-refresh.spec.ts"]
+files_hint: ["tools/cv/render.ts","tests/e2e/cv-refresh.spec.ts","tests/e2e/workspace.ts"]
 owner: "Tech Lead"
 estimate: "4h"
 context_budget: "S"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 dod: "Playwright forces generation failure, asserts a nonzero exit and no current-success message, and verifies that the prior PDF bytes survive."
 file: "docs/features/portfolio/tasks/t2-preserve-last-successful-cv.md"
 ---
@@ -27,6 +27,8 @@ file: "docs/features/portfolio/tasks/t2-preserve-last-successful-cv.md"
 ## Why (user story)
 
 > **As a** Portfolio owner
+> **I want** to generate one frontend-focused CV from shared facts and private additions
+> **So that** I can send a current document to a recruiter who requests it.
 >
 > — `spec.md §4, US-05, verbatim` · full text [spec.md](../spec.md#4-user-stories)
 
@@ -69,13 +71,15 @@ No HTTP API. The existing npm commands are the CLI entry points.
 ### AC-06 (US-05) — error
 
 > **Given** the portfolio owner attempts to generate the CV but generation does not complete
+> **When** the attempt ends unsuccessfully
+> **Then** the owner is told the CV was not refreshed and can distinguish it from the last successfully generated document.
 >
 > — `spec.md §5, AC-06, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ## Checklist
 
-- [ ] In `tools/cv/render.ts`, keep temporary output under `private/output/`, prevent intermediate writes from replacing the PDF, and report success only after the final rename. Clean up a failed attempt’s temporary file.
-- [ ] In `tests/e2e/cv-refresh.spec.ts`, use a disposable workspace and a prior PDF sentinel. Force a failure at or after rendering and assert that the prior output remains usable.
+- [x] In `tools/cv/render.ts`, keep temporary output under `private/output/`, prevent intermediate writes from replacing the PDF, and report success only after the final rename. Clean up a failed attempt’s temporary file.
+- [x] In `tests/e2e/cv-refresh.spec.ts`, use a disposable workspace and a prior PDF sentinel. Force a failure at or after rendering and assert that the prior output remains usable.
 
 ## Edge cases
 
@@ -90,6 +94,6 @@ No HTTP API. The existing npm commands are the CLI entry points.
 
 ## Definition of Done
 
-- [ ] Playwright forces generation failure, asserts a nonzero exit and no current-success message, and verifies that the prior PDF bytes survive.
-- [ ] The task’s inlined hard rules hold.
-- [ ] `npm run lint` and `npm run check` pass.
+- [x] Playwright forces generation failure, asserts a nonzero exit and no current-success message, and verifies that the prior PDF bytes survive.
+- [x] The task’s inlined hard rules hold.
+- [x] `npm run lint` and `npm run check` pass.
