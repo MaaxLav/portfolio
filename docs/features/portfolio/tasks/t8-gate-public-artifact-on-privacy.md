@@ -9,8 +9,8 @@ files_hint: ["tools/verify-public-artifact.ts","tests/unit/public-artifact.test.
 owner: "Security Lead"
 estimate: "6h"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 dod: "Scanner tests reject synthetic private content and CV files, and CI verifies the synthetic build and the actual dist payload before it can be uploaded."
 file: "docs/features/portfolio/tasks/t8-gate-public-artifact-on-privacy.md"
 ---
@@ -27,6 +27,8 @@ file: "docs/features/portfolio/tasks/t8-gate-public-artifact-on-privacy.md"
 ## Why (user story)
 
 > **As a** Portfolio owner
+> **I want** private CV content and uncleared details excluded from the public portfolio
+> **So that** I control what is publicly disclosed.
 >
 > — `spec.md §4, US-06, verbatim` · full text [spec.md](../spec.md#4-user-stories)
 
@@ -77,19 +79,23 @@ Internal — no API surface.
 ### AC-07 (US-06) — authorization
 
 > **Given** a public visitor has access to the portfolio
+> **When** the visitor browses or downloads the public site materials
+> **Then** private CV content and the CV document are absent from the published site and public CI artifacts.
 >
 > — `spec.md §5, AC-07, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ### AC-08 (US-06) — domain invariant
 
 > **Given** a project, credential, contact detail, or other professional fact has not been cleared for public sharing
+> **When** the portfolio owner prepares the public portfolio or private CV for release or distribution
+> **Then** that material is withheld from the public portfolio or private CV until the owner reviews and clears it for that use, while other cleared material may be included in the release.
 >
 > — `spec.md §5, AC-08, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ## Checklist
 
-- [ ] Extract or reuse the existing artifact-scan logic in `tools/verify-public-artifact.ts` and `tests/e2e/portfolio.spec.ts`. In `tests/unit/public-artifact.test.ts`, prove recursively nested forbidden filenames, PDF content and synthetic marker bytes cause a failure.
-- [ ] In `.github/workflows/ci.yml`, run the synthetic isolation test and scan the actual `dist/` after the static build. Keep private CI inputs fictional and disposable, and limit the release payload to the exact verified directory.
+- [x] Extract or reuse the existing artifact-scan logic in `tools/verify-public-artifact.ts` and `tests/e2e/portfolio.spec.ts`. In `tests/unit/public-artifact.test.ts`, prove recursively nested forbidden filenames, PDF content and synthetic marker bytes cause a failure.
+- [x] In `.github/workflows/ci.yml`, run the synthetic isolation test and scan the actual `dist/` after the static build. Keep private CI inputs fictional and disposable, and limit the release payload to the exact verified directory.
 
 ## Edge cases
 
@@ -104,6 +110,6 @@ Internal — no API surface.
 
 ## Definition of Done
 
-- [ ] Scanner tests reject synthetic private content and CV files, and CI verifies the synthetic build and the actual dist payload before it can be uploaded.
-- [ ] The task’s inlined hard rules hold.
-- [ ] `npm run lint` and `npm run check` pass.
+- [x] Scanner tests reject synthetic private content and CV files, and CI verifies the synthetic build and the actual dist payload before it can be uploaded.
+- [x] The task’s inlined hard rules hold.
+- [x] `npm run lint` and `npm run check` pass.

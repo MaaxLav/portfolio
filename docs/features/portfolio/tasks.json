@@ -162,7 +162,7 @@
         ".github/workflows/ci.yml"
       ],
       "file": "docs/features/portfolio/tasks/t8-gate-public-artifact-on-privacy.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T9",

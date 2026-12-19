@@ -1,5 +1,6 @@
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { verifyPublicArtifact } from '../../tools/verify-public-artifact';
 import { expect, readPdfText, runPortfolioCommand, test } from './workspace';
 
 test('typed shared facts reach both outputs and private content stays in the PDF', async ({ workspace }) => {
@@ -12,13 +13,7 @@ test('typed shared facts reach both outputs and private content stays in the PDF
   expect(html).toContain('SharedExample');
   expect(html).toContain('PublicOnlyEducation');
   expect(html).not.toContain('UnclearedProject');
-  for (const entry of await readdir(dist, { recursive: true, withFileTypes: true })) {
-    if (!entry.isFile()) continue;
-    expect(entry.name).not.toMatch(/\.pdf$|^cv\.json$/i);
-    const bytes = await readFile(join(entry.parentPath, entry.name));
-    expect(bytes.includes('PrivateMarker')).toBe(false);
-    expect(bytes.includes('%PDF-')).toBe(false);
-  }
+  await verifyPublicArtifact(dist);
 
   const text = await readPdfText(join(workspace, 'private/output/cv.pdf'));
   expect(text).toContain('SharedExample');

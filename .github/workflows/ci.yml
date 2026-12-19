@@ -24,3 +24,5 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run test:e2e
+      - name: Verify the public artifact
+        run: node --import tsx tools/verify-public-artifact.ts
