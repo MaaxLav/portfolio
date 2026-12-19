@@ -9,8 +9,8 @@ files_hint: ["src/content-data/facts.ts","tests/unit/content.test.ts"]
 owner: "Tech Lead"
 estimate: "5h"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 dod: "Vitest verifies strict typed public facts, independent clearance, and value-free file, record, and field diagnostics."
 file: "docs/features/portfolio/tasks/t1-validate-typed-public-facts.md"
 ---
@@ -27,6 +27,8 @@ file: "docs/features/portfolio/tasks/t1-validate-typed-public-facts.md"
 ## Why (user story)
 
 > **As a** Portfolio owner
+> **I want** to update shared professional facts in one place
+> **So that** I do not need to maintain the portfolio and CV independently.
 >
 > — `spec.md §4, US-04, verbatim` · full text [spec.md](../spec.md#4-user-stories)
 
@@ -81,19 +83,23 @@ Internal — no API surface.
 ### AC-08 (US-06) — domain invariant
 
 > **Given** a project, credential, contact detail, or other professional fact has not been cleared for public sharing
+> **When** the portfolio owner prepares the public portfolio or private CV for release or distribution
+> **Then** that material is withheld from the public portfolio or private CV until the owner reviews and clears it for that use, while other cleared material may be included in the release.
 >
 > — `spec.md §5, AC-08, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ### AC-09 (US-04) — error
 
 > **Given** a shared fact is incomplete or invalid for use in the portfolio or CV
+> **When** the portfolio owner refreshes an output
+> **Then** the owner is told which fact needs correction and the affected output is not presented as current.
 >
 > — `spec.md §5, AC-09, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ## Checklist
 
-- [ ] Add typed public parsing and output selection in `src/content-data/facts.ts` using the existing validation helpers. Keep the current entry points working until T4.
-- [ ] In `tests/unit/content.test.ts`, cover strict record and link validation, contact destinations, stable unique IDs, optional focus, and independent explicit clearance.
+- [x] Add typed public parsing and output selection in `src/content-data/facts.ts` using the existing validation helpers. Keep the current entry points working until T4.
+- [x] In `tests/unit/content.test.ts`, cover strict record and link validation, contact destinations, stable unique IDs, optional focus, and independent explicit clearance.
 
 ## Edge cases
 
@@ -108,6 +114,6 @@ Internal — no API surface.
 
 ## Definition of Done
 
-- [ ] Vitest verifies strict typed public facts, independent clearance, and value-free file, record, and field diagnostics.
-- [ ] The task’s inlined hard rules hold.
-- [ ] `npm run lint` and `npm run check` pass.
+- [x] Vitest verifies strict typed public facts, independent clearance, and value-free file, record, and field diagnostics.
+- [x] The task’s inlined hard rules hold.
+- [x] `npm run lint` and `npm run check` pass.

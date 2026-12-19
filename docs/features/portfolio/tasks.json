@@ -16,7 +16,7 @@
         "tests/unit/content.test.ts"
       ],
       "file": "docs/features/portfolio/tasks/t1-validate-typed-public-facts.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T2",
