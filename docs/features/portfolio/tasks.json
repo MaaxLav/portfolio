@@ -1,0 +1,228 @@
+{
+  "slug": "portfolio",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Validate typed public facts",
+      "layer": "domain",
+      "deps": [],
+      "acs": [
+        "AC-08",
+        "AC-09"
+      ],
+      "dod": "Vitest verifies strict typed public facts, independent clearance, and value-free file, record, and field diagnostics.",
+      "files_hint": [
+        "src/content-data/facts.ts",
+        "tests/unit/content.test.ts"
+      ],
+      "file": "docs/features/portfolio/tasks/t1-validate-typed-public-facts.md",
+      "status": "todo"
+    },
+    {
+      "id": "T2",
+      "title": "Preserve the last successful CV on failure",
+      "layer": "ports",
+      "deps": [],
+      "acs": [
+        "AC-06"
+      ],
+      "dod": "Playwright forces generation failure, asserts a nonzero exit and no current-success message, and verifies that the prior PDF bytes survive.",
+      "files_hint": [
+        "tools/cv/render.ts",
+        "tests/e2e/cv-refresh.spec.ts"
+      ],
+      "file": "docs/features/portfolio/tasks/t2-preserve-last-successful-cv.md",
+      "status": "todo"
+    },
+    {
+      "id": "T3",
+      "title": "Validate and select private CV input",
+      "layer": "app",
+      "deps": [
+        "T1"
+      ],
+      "acs": [
+        "AC-08",
+        "AC-09"
+      ],
+      "dod": "Vitest verifies private record validation, parent and link clearance, stable-ID joins, and omission of uncleared content.",
+      "files_hint": [
+        "tools/cv/content.ts",
+        "tests/unit/cv-content.test.ts"
+      ],
+      "file": "docs/features/portfolio/tasks/t3-validate-and-select-private-cv-input.md",
+      "status": "todo"
+    },
+    {
+      "id": "T4",
+      "title": "Switch both outputs to typed facts",
+      "layer": "wiring",
+      "deps": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "acs": [
+        "AC-04",
+        "AC-06",
+        "AC-08",
+        "AC-09"
+      ],
+      "dod": "The static build and Playwright PDF smoke test pass with one set of typed fixtures, and the failed-refresh test passes against the typed CLI.",
+      "files_hint": [
+        "src/content-data/facts.ts",
+        "src/pages/index.astro",
+        "tools/cv/render.ts",
+        "tests/unit/content.test.ts",
+        "tests/fixtures/public.json",
+        "tests/fixtures/cv.json",
+        "tests/e2e/portfolio.spec.ts",
+        "tests/e2e/cv-refresh.spec.ts"
+      ],
+      "file": "docs/features/portfolio/tasks/t4-switch-both-outputs-to-typed-facts.md",
+      "status": "todo"
+    },
+    {
+      "id": "T5",
+      "title": "Render the frontend-led portfolio and evidence sections",
+      "layer": "ui",
+      "deps": [
+        "T4"
+      ],
+      "acs": [
+        "AC-01",
+        "AC-02"
+      ],
+      "dod": "Playwright verifies the frontend-first introduction and ordered evidence sections with discoverable full-stack and teaching work, including the empty-source build.",
+      "files_hint": [
+        "src/pages/index.astro",
+        "tests/e2e/site.spec.ts"
+      ],
+      "file": "docs/features/portfolio/tasks/t5-render-portfolio-evidence.md",
+      "status": "todo"
+    },
+    {
+      "id": "T6",
+      "title": "Render cleared professional contact choices",
+      "layer": "ui",
+      "deps": [
+        "T5"
+      ],
+      "acs": [
+        "AC-03",
+        "AC-08",
+        "AC-10"
+      ],
+      "dod": "Playwright verifies the approved mailto and LinkedIn links, the omitted-approval state, and the absence of a public CV download.",
+      "files_hint": [
+        "src/pages/index.astro",
+        "tests/e2e/contact.spec.ts"
+      ],
+      "file": "docs/features/portfolio/tasks/t6-render-professional-contact.md",
+      "status": "todo"
+    },
+    {
+      "id": "T7",
+      "title": "Format a frontend-focused private CV",
+      "layer": "app",
+      "deps": [
+        "T4"
+      ],
+      "acs": [
+        "AC-05",
+        "AC-08"
+      ],
+      "dod": "Playwright and PDF text extraction verify one PDF with frontend first, discoverable full-stack and teaching highlights, and cleared additions adjacent to their parents.",
+      "files_hint": [
+        "tools/cv/render.ts",
+        "tests/e2e/cv-layout.spec.ts"
+      ],
+      "file": "docs/features/portfolio/tasks/t7-format-frontend-focused-cv.md",
+      "status": "todo"
+    },
+    {
+      "id": "T8",
+      "title": "Gate the public build artifact on privacy verification",
+      "layer": "tests",
+      "deps": [
+        "T4"
+      ],
+      "acs": [
+        "AC-07",
+        "AC-08"
+      ],
+      "dod": "Scanner tests reject synthetic private content and CV files, and CI verifies the synthetic build and the actual dist payload before it can be uploaded.",
+      "files_hint": [
+        "tools/verify-public-artifact.ts",
+        "tests/unit/public-artifact.test.ts",
+        "tests/e2e/portfolio.spec.ts",
+        ".github/workflows/ci.yml"
+      ],
+      "file": "docs/features/portfolio/tasks/t8-gate-public-artifact-on-privacy.md",
+      "status": "todo"
+    },
+    {
+      "id": "T9",
+      "title": "Wire verified manual publication to GitHub Pages",
+      "layer": "wiring",
+      "deps": [
+        "T8"
+      ],
+      "acs": [
+        "AC-04b",
+        "AC-07"
+      ],
+      "dod": "Workflow tests verify that pushes, pull requests, non-main dispatches, and a failed verification cannot publish, and that a main dispatch uses verified dist with job-scoped Pages permissions.",
+      "files_hint": [
+        ".github/workflows/ci.yml",
+        "astro.config.mjs",
+        "tests/unit/pages-workflow.test.ts"
+      ],
+      "file": "docs/features/portfolio/tasks/t9-wire-manual-pages-publication.md",
+      "status": "todo"
+    },
+    {
+      "id": "T10",
+      "title": "Verify one shared edit across both refreshed outputs",
+      "layer": "tests",
+      "deps": [
+        "T6",
+        "T7",
+        "T8"
+      ],
+      "acs": [
+        "AC-04",
+        "AC-06",
+        "AC-07",
+        "AC-09"
+      ],
+      "dod": "Playwright changes a synthetic shared fact once, reads the changed text in both refreshed outputs, and proves that a later invalid CV refresh preserves the prior PDF.",
+      "files_hint": [
+        "tests/e2e/portfolio.spec.ts"
+      ],
+      "file": "docs/features/portfolio/tasks/t10-verify-one-edit-refresh.md",
+      "status": "todo"
+    },
+    {
+      "id": "T11",
+      "title": "Document owner-operated release and private CV delivery",
+      "layer": "docs",
+      "deps": [
+        "T9",
+        "T10"
+      ],
+      "acs": [
+        "AC-04b",
+        "AC-05",
+        "AC-05b",
+        "AC-10"
+      ],
+      "dod": "A synthetic release and delivery walkthrough covers setup, approval, successful generation, failure reporting, and personal retry using the documented commands and channel behavior.",
+      "files_hint": [
+        "CLAUDE.md"
+      ],
+      "file": "docs/features/portfolio/tasks/t11-document-owner-release-and-delivery.md",
+      "status": "todo"
+    }
+  ]
+}
