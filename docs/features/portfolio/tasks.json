@@ -141,7 +141,7 @@
         "tests/e2e/cv-layout.spec.ts"
       ],
       "file": "docs/features/portfolio/tasks/t7-format-frontend-focused-cv.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T8",

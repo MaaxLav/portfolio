@@ -9,8 +9,8 @@ files_hint: ["tools/cv/render.ts","tests/e2e/cv-layout.spec.ts"]
 owner: "Tech Lead"
 estimate: "6h"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 dod: "Playwright and PDF text extraction verify one PDF with frontend first, discoverable full-stack and teaching highlights, and cleared additions adjacent to their parents."
 file: "docs/features/portfolio/tasks/t7-format-frontend-focused-cv.md"
 ---
@@ -27,6 +27,8 @@ file: "docs/features/portfolio/tasks/t7-format-frontend-focused-cv.md"
 ## Why (user story)
 
 > **As a** Portfolio owner
+> **I want** to generate one frontend-focused CV from shared facts and private additions
+> **So that** I can send a current document to a recruiter who requests it.
 >
 > — `spec.md §4, US-05, verbatim` · full text [spec.md](../spec.md#4-user-stories)
 
@@ -93,19 +95,23 @@ No HTTP API. The existing npm commands are the CLI entry points.
 ### AC-05 (US-05) — happy
 
 > **Given** a recruiter has requested the CV
+> **When** the portfolio owner generates and sends it
+> **Then** the owner can provide one frontend-focused CV with full-stack and teaching highlights.
 >
 > — `spec.md §5, AC-05, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ### AC-08 (US-06) — domain invariant
 
 > **Given** a project, credential, contact detail, or other professional fact has not been cleared for public sharing
+> **When** the portfolio owner prepares the public portfolio or private CV for release or distribution
+> **Then** that material is withheld from the public portfolio or private CV until the owner reviews and clears it for that use, while other cleared material may be included in the release.
 >
 > — `spec.md §5, AC-08, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ## Checklist
 
-- [ ] In `tools/cv/render.ts`, group the selected facts into a readable frontend-led PDF, retaining full-stack and teaching highlights and author order within groups. Render cleared linked additions adjacent to their parent and keep presentation inside the CV module.
-- [ ] In `tests/e2e/cv-layout.spec.ts`, extract text from a synthetic PDF and verify order, the standalone private fact, adjacent additions, and approved project destinations.
+- [x] In `tools/cv/render.ts`, group the selected facts into a readable frontend-led PDF, retaining full-stack and teaching highlights and author order within groups. Render cleared linked additions adjacent to their parent and keep presentation inside the CV module.
+- [x] In `tests/e2e/cv-layout.spec.ts`, extract text from a synthetic PDF and verify order, the standalone private fact, adjacent additions, and approved project destinations.
 
 ## Edge cases
 
@@ -120,6 +126,6 @@ No HTTP API. The existing npm commands are the CLI entry points.
 
 ## Definition of Done
 
-- [ ] Playwright and PDF text extraction verify one PDF with frontend first, discoverable full-stack and teaching highlights, and cleared additions adjacent to their parents.
-- [ ] The task’s inlined hard rules hold.
-- [ ] `npm run lint` and `npm run check` pass.
+- [x] Playwright and PDF text extraction verify one PDF with frontend first, discoverable full-stack and teaching highlights, and cleared additions adjacent to their parents.
+- [x] The task’s inlined hard rules hold.
+- [x] `npm run lint` and `npm run check` pass.
