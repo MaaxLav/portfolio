@@ -159,31 +159,95 @@ C4Container
 
 
 
-**Critical flow 1: Generate the private CV**
+### Browse the public portfolio
 
 ```mermaid
 sequenceDiagram
-    actor Owner as Portfolio owner
-    participant CLI as Portfolio CLI
-    participant Reader as Shared fact reader
-    participant PublicFacts as Approved public facts
-    participant PrivateData as Private CV supplement
-    participant PDF as Private CV PDF
-    Owner->>CLI: Request local CV generation
-    CLI->>Reader: Read and validate shared facts
-    Reader->>PublicFacts: Load public facts
-    PublicFacts-->>Reader: Validated facts
-    Reader-->>CLI: Shared facts
-    CLI->>PrivateData: Load private additions
-    PrivateData-->>CLI: Private fields
-    CLI->>CLI: Match additions by stable fact ID and render temporary PDF
-    alt Invalid content, unmatched ID, or render failure
-        CLI-->>Owner: Report failure, last successful PDF remains unchanged
-    else Generation succeeds
-        CLI->>PDF: Replace current PDF after temporary file succeeds
-        PDF-->>CLI: Updated local document
-        CLI-->>Owner: Confirm refreshed CV path
+    actor U as user
+    participant UI as ui
+    participant X as external-system
+
+    Note over U,X: Precondition: A public portfolio version is published
+    U->>UI: Open the public portfolio
+    UI->>X: Request published pages and assets
+    X-->>UI: Return the published public files
+    UI-->>U: Present frontend as the lead focus
+    U->>UI: Explore professional evidence
+    UI-->>U: Show commercial experience, selected personal projects, skills, education, and certificates
+    UI-->>U: Show discoverable full-stack and teaching highlights
+    opt Recruiter downloads public materials
+        U->>UI: Request public material
+        UI->>X: Retrieve the published file
+        X-->>UI: Return cleared public material
+        UI-->>U: Provide the public file
     end
+    Note over U,X: Postcondition: Published materials contain only public-cleared content and exclude the private CV
+```
+
+### Contact the owner
+
+```mermaid
+sequenceDiagram
+    actor R as user
+    participant UI as ui
+    participant X as external-system
+    actor O as user
+
+    Note over R,UI: Precondition: The recruiter is reviewing the public portfolio
+    Note over X,O: The second user is the portfolio owner
+    R->>UI: Find professional contact options
+    UI-->>R: Show cleared professional email and LinkedIn choices
+    alt Recruiter chooses email
+        R->>UI: Open the professional email link
+        UI-->>R: Open an email composer with the approved destination
+    else Recruiter chooses LinkedIn
+        R->>UI: Open the professional LinkedIn link
+        UI-->>R: Open the approved LinkedIn profile
+    end
+    R->>X: Send a role inquiry or request the private CV
+    X-->>O: Deliver the recruiter message through the chosen channel
+    Note over R,O: Postcondition: The owner controls the response and personally sends any CV
+```
+
+### Update a shared fact and refresh both outputs
+
+```mermaid
+sequenceDiagram
+    participant C as client
+    participant S as service
+    participant D as data-store
+    participant X as external-system
+
+    Note over C,D: Precondition: The owner has reviewed the changed fact for each intended use
+    C->>D: Save the shared fact once
+    Note over C,D: Persists the shared fact in the versioned public source
+    opt Owner refreshes the public portfolio
+        C->>S: Request a public build from the updated source
+        S->>D: Read the changed fact and validate public input
+        alt Invalid shared fact or failed build
+            S-->>C: Identify the invalid file and field when applicable and report the refresh failure
+        else Verified build succeeds
+            S-->>C: Return the verified public artifact
+            C->>X: Trigger publication of the verified artifact
+            alt Publication fails
+                X-->>C: Report publication failure and keep serving the previous site
+            else Publication succeeds
+                X-->>C: Confirm the refreshed site with the updated fact
+            end
+        end
+    end
+    opt Owner refreshes the private CV
+        C->>S: Request local CV generation from the same updated source
+        S->>D: Read the changed fact and validate CV input
+        alt Invalid shared fact or generation failure
+            S-->>C: Identify the invalid file and field when applicable and report that the CV was not refreshed
+        else Generation succeeds
+            S->>D: Replace the local CV after rendering succeeds
+            Note over S,D: Persists the refreshed private CV as a local file
+            S-->>C: Confirm the refreshed CV with the updated fact
+        end
+    end
+    Note over C,X: Postcondition: Each successful output uses the one edit and a failed refresh leaves its previous output in place
 ```
 
 **Critical flow 2: Refresh and publish the public portfolio**
@@ -211,6 +275,122 @@ sequenceDiagram
         Host-->>Owner: Confirm publication
     end
 ```
+
+**Critical flow 1: Generate the private CV**
+
+```mermaid
+sequenceDiagram
+    actor Owner as Portfolio owner
+    participant CLI as Portfolio CLI
+    participant Reader as Shared fact reader
+    participant PublicFacts as Approved public facts
+    participant PrivateData as Private CV supplement
+    participant PDF as Private CV PDF
+    Owner->>CLI: Request local CV generation
+    CLI->>Reader: Read and validate shared facts
+    Reader->>PublicFacts: Load public facts
+    PublicFacts-->>Reader: Validated facts
+    Reader-->>CLI: Shared facts
+    CLI->>PrivateData: Load private additions
+    PrivateData-->>CLI: Private fields
+    CLI->>CLI: Match additions by stable fact ID and render temporary PDF
+    alt Invalid content, unmatched ID, or render failure
+        CLI-->>Owner: Report failure, last successful PDF remains unchanged
+    else Generation succeeds
+        CLI->>PDF: Replace current PDF after temporary file succeeds
+        PDF-->>CLI: Updated local document
+        CLI-->>Owner: Confirm refreshed CV path
+    end
+```
+
+### Send the private CV to a recruiter
+
+```mermaid
+sequenceDiagram
+    actor O as user
+    participant D as data-store
+    participant X as external-system
+    actor R as user
+
+    Note over O,D: Precondition: The recruiter requested the CV and the owner has a successfully generated current copy
+    Note over X,R: The second user is the requesting recruiter
+    O->>D: Select the current local CV
+    D-->>O: Provide the frontend-focused CV with full-stack and teaching highlights
+    loop First send or owner chooses to retry after a failure
+        O->>X: Send the CV privately to the requesting recruiter
+        alt Channel reports delivery failure
+            X-->>O: Report the failed send
+        else Channel delivers the message
+            X-->>R: Deliver the private CV
+        end
+    end
+    Note over O,R: Postcondition: The owner controls each send attempt through the private contact channel
+```
+
+### Check clearance for each output
+
+Apply [ADR 0003](adr/0003-require-explicit-per-output-clearance.md) to both release paths. Missing clearance excludes the item from that output. The public-refresh failure branch above applies when validation rejects the public source or the build fails. Omission of a fact that lacks clearance is expected.
+
+```mermaid
+sequenceDiagram
+    participant C as client
+    participant S as service
+    participant D as data-store
+
+    Note over C,D: Precondition: The owner reviews each fact for the website and CV independently
+    alt Build the public portfolio
+        C->>S: Request a public build
+        S->>D: Read only the public source
+        D-->>S: Return public facts
+        opt Material lacks explicit public clearance
+            S->>S: Withhold the material and retain the cleared facts
+        end
+        S->>S: Verify public output and public build artifacts exclude a synthetic private marker and the CV file
+        alt Privacy verification fails
+            S-->>C: Report failure and block release
+        else Privacy verification passes
+            S->>D: Retain the verified public build artifact for publication
+            Note over S,D: Persists the verified public artifact
+            S-->>C: Mark the public build ready for manual publication
+        end
+    else Generate the private CV locally
+        C->>S: Request generation for private distribution
+        S->>D: Read shared facts and local private additions
+        D-->>S: Return inputs for the local CV
+        opt Material lacks explicit CV clearance
+            S->>S: Withhold the material and retain the CV-cleared facts
+        end
+        S->>D: Save the local CV after successful generation
+        Note over S,D: Persists the generated private CV locally
+        S-->>C: Return the local path for owner-controlled delivery
+    end
+    Note over C,D: Postcondition: Each successful output contains only facts cleared for its own use
+```
+
+### Runtime coverage
+
+| Spec item | Runtime view |
+|---|---|
+| US-01 | Browse the public portfolio |
+| US-02 | Browse the public portfolio |
+| US-03 | Contact the owner and Send the private CV to a recruiter |
+| US-04 | Update a shared fact and refresh both outputs, with Refresh and publish the public portfolio and Generate the private CV |
+| US-05 | Generate the private CV and Send the private CV to a recruiter |
+| US-06 | Check clearance for each output and Browse the public portfolio |
+| AC-01 | Browse the public portfolio shows commercial experience, selected personal projects, skills, education, and certificates. |
+| AC-02 | Browse the public portfolio leads with frontend and shows full-stack and teaching highlights. |
+| AC-03 | Contact the owner branches into professional email and LinkedIn. |
+| AC-04 | Update a shared fact and refresh both outputs saves the fact once and reads it for both successful refreshes. |
+| AC-04b | Update a shared fact and refresh both outputs covers build and publication failure. Refresh and publish the public portfolio covers the build failure path. |
+| AC-05 | Send the private CV to a recruiter shows owner-controlled delivery of the current frontend-focused CV with full-stack and teaching highlights. |
+| AC-05b | Send the private CV to a recruiter reports delivery failure and allows a manual retry. |
+| AC-06 | Generate the private CV reports failure and preserves the last successful PDF. |
+| AC-07 | Browse the public portfolio serves only published material. Check clearance for each output shows source isolation and the pre-publication verification of public build artifacts. |
+| AC-08 | Check clearance for each output shows independent public and CV clearance and withholds uncleared material. |
+| AC-09 | Update a shared fact and refresh both outputs identifies the invalid file and field and reports the affected refresh as unsuccessful. |
+| AC-10 | Contact the owner and Send the private CV to a recruiter keep delivery under the owner's control. Browse the public portfolio serves only public files. |
+
+**Design follow-up.** The generic service lane includes the verification workflow described in section 7. The workflow is outside the section 5 container diagram. The data model defines how the file-based inputs represent clearance under [ADR 0003](adr/0003-require-explicit-per-output-clearance.md).
 
 ## 7. Deployment view
 
