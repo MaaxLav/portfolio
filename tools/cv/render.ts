@@ -1,10 +1,11 @@
 import { mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { chromium } from '@playwright/test';
 import { readPublicFacts } from '../../src/content-data/facts';
 import { readCvFacts, selectCvFacts } from './content';
 
-async function generate() {
+export async function generateCv() {
   const publicFacts = readPublicFacts();
   const entries = selectCvFacts(publicFacts, readCvFacts(publicFacts));
   if (!entries.length) throw new Error('content/public/facts.json: no CV entries');
@@ -77,7 +78,9 @@ async function generate() {
   console.log('Updated private/output/cv.pdf');
 }
 
-generate().catch((error: unknown) => {
-  console.error('CV was not refreshed.', error instanceof Error ? error.message : 'Generation failed');
-  process.exitCode = 1;
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await generateCv().catch((error: unknown) => {
+    console.error('CV was not refreshed.', error instanceof Error ? error.message : 'Generation failed');
+    process.exitCode = 1;
+  });
+}

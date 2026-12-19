@@ -14,7 +14,7 @@
 | T7 | [Format a frontend-focused private CV](./t7-format-frontend-focused-cv.md) | app | Tech Lead | 6h | T4 | done | COMMIT |
 | T8 | [Gate the public build artifact on privacy verification](./t8-gate-public-artifact-on-privacy.md) | tests | Security Lead | 6h | T4 | done | COMMIT |
 | T9 | [Wire verified manual publication to GitHub Pages](./t9-wire-manual-pages-publication.md) | wiring | Tech Lead | 6h | T8 | done | COMMIT |
-| T10 | [Verify one shared edit across both refreshed outputs](./t10-verify-one-edit-refresh.md) | tests | Tech Lead | 5h | T6, T7, T8 | todo | — |
-| T11 | [Document owner-operated release and private CV delivery](./t11-document-owner-release-and-delivery.md) | docs | Portfolio owner | 4h | T9, T10 | todo | — |
+| T10 | [Verify one shared edit across both refreshed outputs](./t10-verify-one-edit-refresh.md) | tests | Tech Lead | 5h | T6, T7, T8 | done | COMMIT |
+| T11 | [Document owner-operated release and private CV delivery](./t11-document-owner-release-and-delivery.md) | docs | Portfolio owner | 4h | T9, T10 | in_progress | RED |
 
 **Total** 11 tasks, 59 estimated hours (about 7.4 person-days).

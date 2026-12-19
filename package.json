@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "portfolio": "npm run build && tsx tools/cv/render.ts"
+    "portfolio": "tsx tools/cv/portfolio.ts"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

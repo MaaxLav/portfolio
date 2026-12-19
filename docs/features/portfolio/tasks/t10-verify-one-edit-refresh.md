@@ -5,12 +5,12 @@ layer: "tests"
 deps: ["T6","T7","T8"]
 blocks: ["T11"]
 acs: ["AC-04","AC-06","AC-07","AC-09"]
-files_hint: ["tests/e2e/portfolio.spec.ts"]
+files_hint: ["tests/e2e/portfolio.spec.ts","package.json","tools/cv/portfolio.ts","tools/cv/render.ts"]
 owner: "Tech Lead"
 estimate: "5h"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 dod: "Playwright changes a synthetic shared fact once, reads the changed text in both refreshed outputs, and proves that a later invalid CV refresh preserves the prior PDF."
 file: "docs/features/portfolio/tasks/t10-verify-one-edit-refresh.md"
 ---
@@ -27,6 +27,8 @@ file: "docs/features/portfolio/tasks/t10-verify-one-edit-refresh.md"
 ## Why (user story)
 
 > **As a** Portfolio owner
+> **I want** to update shared professional facts in one place
+> **So that** I do not need to maintain the portfolio and CV independently.
 >
 > — `spec.md §4, US-04, verbatim` · full text [spec.md](../spec.md#4-user-stories)
 
@@ -85,31 +87,41 @@ No HTTP API. The existing npm commands are the CLI entry points.
 ### AC-04 (US-04) — cross-context
 
 > **Given** the portfolio owner changes a shared professional fact
+> **When** the owner successfully refreshes the public portfolio and successfully generates the private CV
+> **Then** each successfully refreshed output reflects the changed fact without requiring a second edit to that fact.
 >
 > — `spec.md §5, AC-04, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ### AC-06 (US-05) — error
 
 > **Given** the portfolio owner attempts to generate the CV but generation does not complete
+> **When** the attempt ends unsuccessfully
+> **Then** the owner is told the CV was not refreshed and can distinguish it from the last successfully generated document.
 >
 > — `spec.md §5, AC-06, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ### AC-07 (US-06) — authorization
 
 > **Given** a public visitor has access to the portfolio
+> **When** the visitor browses or downloads the public site materials
+> **Then** private CV content and the CV document are absent from the published site and public CI artifacts.
 >
 > — `spec.md §5, AC-07, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ### AC-09 (US-04) — error
 
 > **Given** a shared fact is incomplete or invalid for use in the portfolio or CV
+> **When** the portfolio owner refreshes an output
+> **Then** the owner is told which fact needs correction and the affected output is not presented as current.
 >
 > — `spec.md §5, AC-09, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ## Checklist
 
-- [ ] Extend `tests/e2e/portfolio.spec.ts` to edit one dual-cleared fact inside its disposable workspace and run both normal commands again. Assert the old text is absent and the new text appears in the generated HTML and extracted PDF.
-- [ ] In the same test file, verify standalone and linked private markers stay out of the public artifacts. Invalidate a field, exercise the public failure and local CV failure as applicable, and compare the prior successful PDF bytes.
+- [x] Extend `tests/e2e/portfolio.spec.ts` to edit one dual-cleared fact inside its disposable workspace and run both normal commands again. Assert the old text is absent and the new text appears in the generated HTML and extracted PDF.
+- [x] In the same test file, verify standalone and linked private markers stay out of the public artifacts. Invalidate a field, exercise the public failure and local CV failure as applicable, and compare the prior successful PDF bytes.
+
+- [x] Make the existing combined command report that the CV was not refreshed when its public build fails. Keep the local PDF unchanged.
 
 ## Edge cases
 
@@ -124,6 +136,6 @@ No HTTP API. The existing npm commands are the CLI entry points.
 
 ## Definition of Done
 
-- [ ] Playwright changes a synthetic shared fact once, reads the changed text in both refreshed outputs, and proves that a later invalid CV refresh preserves the prior PDF.
-- [ ] The task’s inlined hard rules hold.
-- [ ] `npm run lint` and `npm run check` pass.
+- [x] Playwright changes a synthetic shared fact once, reads the changed text in both refreshed outputs, and proves that a later invalid CV refresh preserves the prior PDF.
+- [x] The task’s inlined hard rules hold.
+- [x] `npm run lint` and `npm run check` pass.

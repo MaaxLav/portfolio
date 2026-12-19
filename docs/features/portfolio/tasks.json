@@ -201,10 +201,13 @@
       ],
       "dod": "Playwright changes a synthetic shared fact once, reads the changed text in both refreshed outputs, and proves that a later invalid CV refresh preserves the prior PDF.",
       "files_hint": [
-        "tests/e2e/portfolio.spec.ts"
+        "tests/e2e/portfolio.spec.ts",
+        "package.json",
+        "tools/cv/portfolio.ts",
+        "tools/cv/render.ts"
       ],
       "file": "docs/features/portfolio/tasks/t10-verify-one-edit-refresh.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T11",
@@ -225,7 +228,7 @@
         "CLAUDE.md"
       ],
       "file": "docs/features/portfolio/tasks/t11-document-owner-release-and-delivery.md",
-      "status": "todo"
+      "status": "in_progress"
     }
   ]
 }
