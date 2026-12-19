@@ -9,8 +9,8 @@ files_hint: ["CLAUDE.md"]
 owner: "Portfolio owner"
 estimate: "4h"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 dod: "A synthetic release and delivery walkthrough covers setup, approval, successful generation, failure reporting, and personal retry using the documented commands and channel behavior."
 file: "docs/features/portfolio/tasks/t11-document-owner-release-and-delivery.md"
 ---
@@ -27,14 +27,20 @@ file: "docs/features/portfolio/tasks/t11-document-owner-release-and-delivery.md"
 ## Why (user story)
 
 > **As a** Portfolio owner
+> **I want** to generate one frontend-focused CV from shared facts and private additions
+> **So that** I can send a current document to a recruiter who requests it.
 >
 > — `spec.md §4, US-05, verbatim` · full text [spec.md](../spec.md#4-user-stories)
 
 > **As a** Recruiter
+> **I want** to contact the owner through professional email or LinkedIn
+> **So that** I can ask about a role or request the private CV.
 >
 > — `spec.md §4, US-03, verbatim` · full text [spec.md](../spec.md#4-user-stories)
 
 > **As a** Portfolio owner
+> **I want** to update shared professional facts in one place
+> **So that** I do not need to maintain the portfolio and CV independently.
 >
 > — `spec.md §4, US-04, verbatim` · full text [spec.md](../spec.md#4-user-stories)
 
@@ -101,32 +107,40 @@ No HTTP API. The existing npm commands are the CLI entry points.
 ### AC-04b (US-04) — public refresh failure
 
 > **Given** a public portfolio refresh does not complete
+> **When** the refresh attempt ends unsuccessfully
+> **Then** the last successfully published portfolio remains available and is not represented as reflecting the failed refresh.
 >
 > — `spec.md §5, AC-04b, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ### AC-05 (US-05) — happy
 
 > **Given** a recruiter has requested the CV
+> **When** the portfolio owner generates and sends it
+> **Then** the owner can provide one frontend-focused CV with full-stack and teaching highlights.
 >
 > — `spec.md §5, AC-05, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ### AC-05b (US-05) — delivery failure
 
 > **Given** the portfolio owner has generated a CV for a recruiter who requested it
+> **When** the owner cannot send the CV successfully
+> **Then** the owner is told that delivery failed and can try sending it again.
 >
 > — `spec.md §5, AC-05b, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ### AC-10 (US-03) — domain invariant
 
 > **Given** a recruiter requests the CV
+> **When** the owner responds to the request
+> **Then** the owner remains in control of sending the private CV and no public CV download is offered.
 >
 > — `spec.md §5, AC-10, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ## Checklist
 
-- [ ] Update `CLAUDE.md` with the actual local generation and public build commands, typed-file examples using synthetic values, and the procedure for converting backed-up legacy records after owner review.
-- [ ] In `CLAUDE.md`, document GitHub Actions Pages source setup, base-path smoke verification, owner-triggered main publication, last-successful behavior, build-duration checks and mobile LCP measurement in the first 28 days after publication.
-- [ ] Describe how the owner checks the current PDF, sends it privately on request, reads the contact channel’s delivery failure and retries personally. Validate with synthetic content and a simulated failure or tabletop check. The owner reviews publication and CV materials, and the Security Lead reviews isolation before live release.
+- [x] Update `CLAUDE.md` with the actual local generation and public build commands, typed-file examples using synthetic values, and the procedure for converting backed-up legacy records after owner review.
+- [x] In `CLAUDE.md`, document GitHub Actions Pages source setup, base-path smoke verification, owner-triggered main publication, last-successful behavior, build-duration checks and mobile LCP measurement in the first 28 days after publication.
+- [x] Describe how the owner checks the current PDF, sends it privately on request, reads the contact channel’s delivery failure and retries personally. Validate with synthetic content and a simulated failure or tabletop check. The owner reviews publication and CV materials, and the Security Lead reviews isolation before live release.
 
 ## Edge cases
 
@@ -142,6 +156,6 @@ No HTTP API. The existing npm commands are the CLI entry points.
 
 ## Definition of Done
 
-- [ ] A synthetic release and delivery walkthrough covers setup, approval, successful generation, failure reporting, and personal retry using the documented commands and channel behavior.
-- [ ] The task’s inlined hard rules hold.
-- [ ] `npm run lint` and `npm run check` pass.
+- [x] A synthetic release and delivery walkthrough covers setup, approval, successful generation, failure reporting, and personal retry using the documented commands and channel behavior.
+- [x] The task’s inlined hard rules hold.
+- [x] `npm run lint` and `npm run check` pass.
