@@ -6,6 +6,7 @@ const facts = selectPublicFacts(readPublicFacts(), 'publicCleared');
 const priority = (fact: (typeof facts)[number]) => Number(fact.focus?.includes('frontend') ?? false);
 const ordered = facts.toSorted((left, right) => priority(right) - priority(left));
 const introduction = ordered.filter(fact => fact.kind === 'intro');
+const contacts = facts.filter(fact => fact.kind === 'email' || fact.kind === 'linkedin');
 const sections = [
   { id: 'experience', title: 'Experience' },
   { id: 'project', title: 'Projects' },
@@ -41,6 +42,17 @@ const focusLabels = { frontend: 'Frontend', 'full-stack': 'Full-stack', teaching
       </ul>
     </section>
   ))}
+
+  {contacts.length > 0 && (
+    <section class="evidence" aria-labelledby="contact">
+      <h2 id="contact">Contact</h2>
+      <ul class="destinations" role="list">
+        {contacts.map(({ kind, text }) => (
+          <li><a href={kind === 'email' ? 'mailto:' + text : text}>{kind === 'email' ? 'Email' : 'LinkedIn'}</a></li>
+        ))}
+      </ul>
+    </section>
+  )}
 </Layout>
 
 <style>

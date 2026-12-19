@@ -9,8 +9,8 @@ files_hint: ["src/pages/index.astro","tests/e2e/contact.spec.ts"]
 owner: "Tech Lead"
 estimate: "3h"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 dod: "Playwright verifies the approved mailto and LinkedIn links, the omitted-approval state, and the absence of a public CV download."
 file: "docs/features/portfolio/tasks/t6-render-professional-contact.md"
 ---
@@ -27,10 +27,14 @@ file: "docs/features/portfolio/tasks/t6-render-professional-contact.md"
 ## Why (user story)
 
 > **As a** Recruiter
+> **I want** to contact the owner through professional email or LinkedIn
+> **So that** I can ask about a role or request the private CV.
 >
 > — `spec.md §4, US-03, verbatim` · full text [spec.md](../spec.md#4-user-stories)
 
 > **As a** Portfolio owner
+> **I want** private CV content and uncleared details excluded from the public portfolio
+> **So that** I control what is publicly disclosed.
 >
 > — `spec.md §4, US-06, verbatim` · full text [spec.md](../spec.md#4-user-stories)
 
@@ -85,25 +89,31 @@ Internal — no API surface.
 ### AC-03 (US-03) — happy
 
 > **Given** a recruiter wants to discuss a job opportunity or request the CV
+> **When** the recruiter chooses a contact option
+> **Then** the portfolio provides professional email and LinkedIn contact choices.
 >
 > — `spec.md §5, AC-03, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ### AC-08 (US-06) — domain invariant
 
 > **Given** a project, credential, contact detail, or other professional fact has not been cleared for public sharing
+> **When** the portfolio owner prepares the public portfolio or private CV for release or distribution
+> **Then** that material is withheld from the public portfolio or private CV until the owner reviews and clears it for that use, while other cleared material may be included in the release.
 >
 > — `spec.md §5, AC-08, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ### AC-10 (US-03) — domain invariant
 
 > **Given** a recruiter requests the CV
+> **When** the owner responds to the request
+> **Then** the owner remains in control of sending the private CV and no public CV download is offered.
 >
 > — `spec.md §5, AC-10, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ## Checklist
 
-- [ ] In `src/pages/index.astro`, use semantic anchors under the existing `Layout.astro` and reuse `tokens.css` for typography, ink, surface and spacing. Build the `mailto:` destination from the validated email and link to the validated LinkedIn profile.
-- [ ] In `tests/e2e/contact.spec.ts`, use synthetic approved and unapproved destinations. Verify the links and the absence of a public CV download.
+- [x] In `src/pages/index.astro`, use semantic anchors under the existing `Layout.astro` and reuse `tokens.css` for typography, ink, surface and spacing. Build the `mailto:` destination from the validated email and link to the validated LinkedIn profile.
+- [x] In `tests/e2e/contact.spec.ts`, use synthetic approved and unapproved destinations. Verify the links and the absence of a public CV download.
 
 ## Edge cases
 
@@ -118,6 +128,6 @@ Internal — no API surface.
 
 ## Definition of Done
 
-- [ ] Playwright verifies the approved mailto and LinkedIn links, the omitted-approval state, and the absence of a public CV download.
-- [ ] The task’s inlined hard rules hold.
-- [ ] `npm run lint` and `npm run check` pass.
+- [x] Playwright verifies the approved mailto and LinkedIn links, the omitted-approval state, and the absence of a public CV download.
+- [x] The task’s inlined hard rules hold.
+- [x] `npm run lint` and `npm run check` pass.
