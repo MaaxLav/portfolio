@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { test as base } from '@playwright/test';
+import { expect, test as base } from '@playwright/test';
 
 export { expect } from '@playwright/test';
 
@@ -52,4 +52,11 @@ export async function readPdfText(file: string) {
   } finally {
     await task.destroy();
   }
+}
+
+export async function previewWorkspace(workspace: string) {
+  const build = runPortfolioCommand(workspace, 'build');
+  expect(build.status, build.stderr).toBe(0);
+  const { preview } = await import('astro');
+  return preview({ root: workspace, server: { host: '127.0.0.1', port: 0 } });
 }

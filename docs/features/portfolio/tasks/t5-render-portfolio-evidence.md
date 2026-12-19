@@ -5,12 +5,12 @@ layer: "ui"
 deps: ["T4"]
 blocks: ["T6"]
 acs: ["AC-01","AC-02"]
-files_hint: ["src/pages/index.astro","tests/e2e/site.spec.ts"]
+files_hint: ["src/pages/index.astro","tests/e2e/site.spec.ts","tests/e2e/workspace.ts"]
 owner: "Tech Lead"
 estimate: "7h"
 context_budget: "M"
-status: "todo"
-step: ""
+status: "done"
+step: "COMMIT"
 dod: "Playwright verifies the frontend-first introduction and ordered evidence sections with discoverable full-stack and teaching work, including the empty-source build."
 file: "docs/features/portfolio/tasks/t5-render-portfolio-evidence.md"
 ---
@@ -27,10 +27,14 @@ file: "docs/features/portfolio/tasks/t5-render-portfolio-evidence.md"
 ## Why (user story)
 
 > **As a** Recruiter
+> **I want** to review the owner's experience, projects, skills, education, and certificates
+> **So that** I can decide whether to discuss a suitable opportunity.
 >
 > — `spec.md §4, US-01, verbatim` · full text [spec.md](../spec.md#4-user-stories)
 
 > **As a** Recruiter
+> **I want** to see frontend work first while still finding full-stack and teaching highlights
+> **So that** I can assess the owner for each relevant opportunity.
 >
 > — `spec.md §4, US-02, verbatim` · full text [spec.md](../spec.md#4-user-stories)
 
@@ -85,19 +89,23 @@ Internal — no API surface.
 ### AC-01 (US-01) — happy
 
 > **Given** a recruiter is considering the portfolio owner's professional fit
+> **When** the recruiter reviews the public portfolio
+> **Then** the recruiter can find the owner's commercial experience, selected personal projects, skills, education, and certificates.
 >
 > — `spec.md §5, AC-01, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ### AC-02 (US-02) — happy
 
 > **Given** a recruiter is reviewing the public portfolio
+> **When** the recruiter scans the introduction and relevant work evidence
+> **Then** frontend is presented as the lead focus and full-stack and teaching experience remain discoverable.
 >
 > — `spec.md §5, AC-02, verbatim` · full text [spec.md](../spec.md#5-acceptance-criteria)
 
 ## Checklist
 
-- [ ] Compose the public-selected professional evidence in `src/pages/index.astro` using the existing `Layout.astro`, semantic headings and lists, scoped CSS and `tokens.css`. Lead with frontend, preserve author order within focus groups, and include independently cleared project links.
-- [ ] In `tests/e2e/site.spec.ts`, use synthetic inputs to verify introduction, experience, projects, skills, education and certificates, role order, and rendering without facts or links.
+- [x] Compose the public-selected professional evidence in `src/pages/index.astro` using the existing `Layout.astro`, semantic headings and lists, scoped CSS and `tokens.css`. Lead with frontend, preserve author order within focus groups, and include independently cleared project links.
+- [x] In `tests/e2e/site.spec.ts`, use synthetic inputs to verify introduction, experience, projects, skills, education and certificates, role order, and rendering without facts or links.
 
 ## Edge cases
 
@@ -112,6 +120,6 @@ Internal — no API surface.
 
 ## Definition of Done
 
-- [ ] Playwright verifies the frontend-first introduction and ordered evidence sections with discoverable full-stack and teaching work, including the empty-source build.
-- [ ] The task’s inlined hard rules hold.
-- [ ] `npm run lint` and `npm run check` pass.
+- [x] Playwright verifies the frontend-first introduction and ordered evidence sections with discoverable full-stack and teaching work, including the empty-source build.
+- [x] The task’s inlined hard rules hold.
+- [x] `npm run lint` and `npm run check` pass.

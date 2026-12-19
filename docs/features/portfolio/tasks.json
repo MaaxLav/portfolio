@@ -98,10 +98,11 @@
       "dod": "Playwright verifies the frontend-first introduction and ordered evidence sections with discoverable full-stack and teaching work, including the empty-source build.",
       "files_hint": [
         "src/pages/index.astro",
-        "tests/e2e/site.spec.ts"
+        "tests/e2e/site.spec.ts",
+        "tests/e2e/workspace.ts"
       ],
       "file": "docs/features/portfolio/tasks/t5-render-portfolio-evidence.md",
-      "status": "todo"
+      "status": "done"
     },
     {
       "id": "T6",
