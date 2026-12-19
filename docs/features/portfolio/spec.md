@@ -88,10 +88,20 @@ The portfolio brief and architecture map define the constraints: the CV stays pr
 **When** the owner successfully refreshes the public portfolio and successfully generates the private CV
 **Then** each successfully refreshed output reflects the changed fact without requiring a second edit to that fact.
 
+### AC-04b (US-04) — public refresh failure
+**Given** a public portfolio refresh does not complete
+**When** the refresh attempt ends unsuccessfully
+**Then** the last successfully published portfolio remains available and is not represented as reflecting the failed refresh.
+
 ### AC-05 (US-05) — happy
 **Given** a recruiter has requested the CV
 **When** the portfolio owner generates and sends it
 **Then** the owner can provide one frontend-focused CV with full-stack and teaching highlights.
+
+### AC-05b (US-05) — delivery failure
+**Given** the portfolio owner has generated a CV for a recruiter who requested it
+**When** the owner cannot send the CV successfully
+**Then** the owner is told that delivery failed and can try sending it again.
 
 ### AC-06 (US-05) — error
 **Given** the portfolio owner attempts to generate the CV but generation does not complete
@@ -106,7 +116,7 @@ The portfolio brief and architecture map define the constraints: the CV stays pr
 ### AC-08 (US-06) — domain invariant
 **Given** a project, credential, contact detail, or other professional fact has not been cleared for public sharing
 **When** the portfolio owner prepares the public portfolio or private CV for release or distribution
-**Then** that material is withheld from the public portfolio or private CV until the owner reviews and clears it for that use.
+**Then** that material is withheld from the public portfolio or private CV until the owner reviews and clears it for that use, while other cleared material may be included in the release.
 
 ### AC-09 (US-04) — error
 **Given** a shared fact is incomplete or invalid for use in the portfolio or CV
